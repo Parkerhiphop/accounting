@@ -1,0 +1,437 @@
+{
+  "accounts": [
+    {
+      "id": "00000001-0000-4000-8000-000000000001",
+      "name": "PayPay Card",
+      "short_name": "PayPay Card",
+      "currency": "JPY",
+      "kind": "credit_card",
+      "side": "liability",
+      "in_quick_entry": true,
+      "legacy_tags": [
+        "paypay_card"
+      ],
+      "aliases": [
+        "PayPay信用卡",
+        "PayPay Card",
+        "PP 卡"
+      ],
+      "use_count": 0,
+      "sort_order": 0,
+      "archived": false
+    },
+    {
+      "id": "00000001-0000-4000-8000-000000000002",
+      "name": "Suica",
+      "short_name": "Suica",
+      "currency": "JPY",
+      "kind": "e_money",
+      "side": "asset",
+      "in_quick_entry": true,
+      "legacy_tags": [
+        "suica"
+      ],
+      "aliases": [
+        "西瓜卡"
+      ],
+      "use_count": 0,
+      "sort_order": 1,
+      "archived": false
+    },
+    {
+      "id": "00000001-0000-4000-8000-000000000005",
+      "name": "中信 JCB 卡",
+      "short_name": "中信 JCB 卡",
+      "currency": "TWD",
+      "kind": "credit_card",
+      "side": "liability",
+      "in_quick_entry": true,
+      "legacy_tags": [
+        "中信JCB"
+      ],
+      "aliases": [
+        "中信 JCB",
+        "中信JCB"
+      ],
+      "use_count": 0,
+      "sort_order": 2,
+      "archived": false
+    },
+    {
+      "id": "00000001-0000-4000-8000-000000000004",
+      "name": "現金JPY",
+      "short_name": "現金JPY",
+      "currency": "JPY",
+      "kind": "cash",
+      "side": "asset",
+      "in_quick_entry": true,
+      "legacy_tags": [
+        "cash"
+      ],
+      "aliases": [
+        "日幣現金"
+      ],
+      "use_count": 0,
+      "sort_order": 3,
+      "archived": false
+    },
+    {
+      "id": "00000001-0000-4000-8000-000000000007",
+      "name": "LINE Bank",
+      "short_name": "LINE Bank",
+      "currency": "TWD",
+      "kind": "bank",
+      "side": "asset",
+      "in_quick_entry": true,
+      "legacy_tags": [
+        "LineBank"
+      ],
+      "aliases": [
+        "Line Bank",
+        "LineBank"
+      ],
+      "use_count": 0,
+      "sort_order": 4,
+      "archived": false
+    },
+    {
+      "id": "00000001-0000-4000-8000-000000000009",
+      "name": "現金TWD",
+      "short_name": "現金TWD",
+      "currency": "TWD",
+      "kind": "cash",
+      "side": "asset",
+      "in_quick_entry": true,
+      "legacy_tags": [
+        "cash"
+      ],
+      "aliases": [
+        "台幣現金"
+      ],
+      "use_count": 0,
+      "sort_order": 5,
+      "archived": false
+    },
+    {
+      "id": "00000001-0000-4000-8000-000000000012",
+      "name": "樂天銀行",
+      "short_name": "樂天",
+      "currency": "JPY",
+      "kind": "bank",
+      "side": "asset",
+      "in_quick_entry": true,
+      "legacy_tags": [
+        "rakuten_bank"
+      ],
+      "aliases": [
+        "樂天",
+        "rakuten_bank",
+        "楽天銀行"
+      ],
+      "use_count": 0,
+      "sort_order": 6,
+      "archived": false
+    },
+    {
+      "id": "00000001-0000-4000-8000-000000000014",
+      "name": "代購A",
+      "short_name": "代購A",
+      "currency": "JPY",
+      "kind": "proxy",
+      "side": "liability",
+      "in_quick_entry": true,
+      "legacy_tags": [
+        "proxy_a"
+      ],
+      "aliases": [],
+      "use_count": 0,
+      "sort_order": 7,
+      "archived": false
+    },
+    {
+      "id": "00000001-0000-4000-8000-000000000018",
+      "name": "國泰證券",
+      "short_name": "國泰證券",
+      "currency": "TWD",
+      "kind": "brokerage",
+      "side": "asset",
+      "in_quick_entry": false,
+      "legacy_tags": [
+        "國泰證券"
+      ],
+      "aliases": [],
+      "use_count": 0,
+      "sort_order": 8,
+      "archived": false
+    },
+    {
+      "id": "00000001-0000-4000-8000-000000000019",
+      "name": "LINE Bank 貸款",
+      "short_name": "LINE Bank 貸款",
+      "currency": "TWD",
+      "kind": "loan",
+      "side": "liability",
+      "in_quick_entry": false,
+      "legacy_tags": [
+        "LineBank貸款"
+      ],
+      "aliases": [
+        "Line Bank 貸款",
+        "LineBank貸款",
+        "LB 貸款"
+      ],
+      "use_count": 0,
+      "sort_order": 9,
+      "archived": false
+    },
+    {
+      "id": "00000001-0000-4000-8000-000000000024",
+      "name": "國泰銀行 USD",
+      "short_name": "國泰銀行 USD",
+      "currency": "USD",
+      "kind": "bank",
+      "side": "asset",
+      "in_quick_entry": false,
+      "legacy_tags": [
+        "國泰USD"
+      ],
+      "aliases": [
+        "國泰 USD",
+        "國泰USD"
+      ],
+      "use_count": 0,
+      "sort_order": 10,
+      "archived": false
+    }
+  ],
+  "categories": [
+    {
+      "id": "00000002-0000-4000-8000-000000000001",
+      "name": "旅遊",
+      "counts_toward_budget": true,
+      "sort_order": 0
+    },
+    {
+      "id": "00000002-0000-4000-8000-000000000002",
+      "name": "房租",
+      "counts_toward_budget": true,
+      "sort_order": 1
+    },
+    {
+      "id": "00000002-0000-4000-8000-000000000003",
+      "name": "餐飲",
+      "counts_toward_budget": true,
+      "sort_order": 2
+    },
+    {
+      "id": "00000002-0000-4000-8000-000000000004",
+      "name": "固定開銷",
+      "counts_toward_budget": true,
+      "sort_order": 3
+    },
+    {
+      "id": "00000002-0000-4000-8000-000000000005",
+      "name": "學習／訂閱",
+      "counts_toward_budget": true,
+      "sort_order": 4
+    },
+    {
+      "id": "00000002-0000-4000-8000-000000000006",
+      "name": "娛樂／購物",
+      "counts_toward_budget": true,
+      "sort_order": 5
+    },
+    {
+      "id": "00000002-0000-4000-8000-000000000007",
+      "name": "交通",
+      "counts_toward_budget": true,
+      "sort_order": 6
+    },
+    {
+      "id": "00000002-0000-4000-8000-000000000008",
+      "name": "其他",
+      "counts_toward_budget": true,
+      "sort_order": 7
+    },
+    {
+      "id": "00000002-0000-4000-8000-000000000009",
+      "name": "健康／醫療",
+      "counts_toward_budget": true,
+      "sort_order": 8
+    },
+    {
+      "id": "00000002-0000-4000-8000-000000000010",
+      "name": "社交",
+      "counts_toward_budget": true,
+      "sort_order": 9
+    },
+    {
+      "id": "00000002-0000-4000-8000-000000000011",
+      "name": "通訊",
+      "counts_toward_budget": true,
+      "sort_order": 10
+    },
+    {
+      "id": "00000002-0000-4000-8000-000000000012",
+      "name": "日用品",
+      "counts_toward_budget": true,
+      "sort_order": 11
+    },
+    {
+      "id": "00000002-0000-4000-8000-000000000013",
+      "name": "菸酒",
+      "counts_toward_budget": true,
+      "sort_order": 12
+    },
+    {
+      "id": "00000002-0000-4000-8000-000000000014",
+      "name": "代購收入",
+      "counts_toward_budget": true,
+      "sort_order": 13
+    }
+  ],
+  "fixedCosts": [
+    {
+      "id": "00000003-0000-4000-8000-000000000001",
+      "name": "LINE Bank 貸款",
+      "account_id": "00000001-0000-4000-8000-000000000007",
+      "currency": "TWD",
+      "amount": "12000",
+      "other_currency": null,
+      "amount_twd": null,
+      "billing_day": null,
+      "frequency": "monthly",
+      "next_bill_date": null,
+      "share_divisor": 1,
+      "counts_toward_budget": true,
+      "valid_from": "2026-11-01",
+      "valid_to": null,
+      "is_loan": true
+    },
+    {
+      "id": "00000003-0000-4000-8000-000000000002",
+      "name": "房租",
+      "account_id": "00000001-0000-4000-8000-000000000012",
+      "currency": "JPY",
+      "amount": "60000",
+      "other_currency": null,
+      "amount_twd": null,
+      "billing_day": null,
+      "frequency": "monthly",
+      "next_bill_date": null,
+      "share_divisor": 1,
+      "counts_toward_budget": true,
+      "valid_from": "2026-11-01",
+      "valid_to": null,
+      "is_loan": false
+    },
+    {
+      "id": "00000003-0000-4000-8000-000000000006",
+      "name": "雲端空間",
+      "account_id": "00000001-0000-4000-8000-000000000024",
+      "currency": "USD",
+      "amount": "10",
+      "other_currency": null,
+      "amount_twd": null,
+      "billing_day": 12,
+      "frequency": "monthly",
+      "next_bill_date": null,
+      "share_divisor": 1,
+      "counts_toward_budget": true,
+      "valid_from": "2026-11-01",
+      "valid_to": null,
+      "is_loan": false
+    },
+    {
+      "id": "00000003-0000-4000-8000-000000000010",
+      "name": "影音訂閱",
+      "account_id": "00000001-0000-4000-8000-000000000005",
+      "currency": "TWD",
+      "amount": "500",
+      "other_currency": null,
+      "amount_twd": null,
+      "billing_day": 15,
+      "frequency": "monthly",
+      "next_bill_date": null,
+      "share_divisor": 5,
+      "counts_toward_budget": true,
+      "valid_from": "2026-11-01",
+      "valid_to": null,
+      "is_loan": false
+    },
+    {
+      "id": "00000003-0000-4000-8000-000000000019",
+      "name": "健身會費",
+      "account_id": "00000001-0000-4000-8000-000000000001",
+      "currency": "JPY",
+      "amount": "5000",
+      "other_currency": null,
+      "amount_twd": null,
+      "billing_day": 12,
+      "frequency": "monthly",
+      "next_bill_date": null,
+      "share_divisor": 1,
+      "counts_toward_budget": true,
+      "valid_from": "2026-11-01",
+      "valid_to": null,
+      "is_loan": false
+    },
+    {
+      "id": "00000003-0000-4000-8000-000000000022",
+      "name": "年度會籍",
+      "account_id": "00000001-0000-4000-8000-000000000001",
+      "currency": "JPY",
+      "amount": "4000",
+      "other_currency": null,
+      "amount_twd": null,
+      "billing_day": null,
+      "frequency": "yearly",
+      "next_bill_date": "2026-11-30",
+      "share_divisor": 1,
+      "counts_toward_budget": true,
+      "valid_from": "2026-11-01",
+      "valid_to": null,
+      "is_loan": false
+    }
+  ],
+  "fixedCostMonths": [
+    {
+      "month": "2026-12-01",
+      "fixed_cost_id": "00000003-0000-4000-8000-000000000002",
+      "amount": "60000",
+      "amount_twd": null,
+      "paused": true,
+      "paid": false
+    }
+  ],
+  "rates": [
+    {
+      "month": "2026-10-01",
+      "rate_jpy_twd": "0.2",
+      "rate_usd_twd": "30",
+      "rate_date": "2026-10-30",
+      "rate_source_url": null,
+      "loan_interest_twd": null
+    },
+    {
+      "month": "2026-11-01",
+      "rate_jpy_twd": "0.2",
+      "rate_usd_twd": "30",
+      "rate_date": "2026-11-30",
+      "rate_source_url": null,
+      "loan_interest_twd": "2000"
+    },
+    {
+      "month": "2026-12-01",
+      "rate_jpy_twd": "0.25",
+      "rate_usd_twd": "30",
+      "rate_date": "2026-12-31",
+      "rate_source_url": null,
+      "loan_interest_twd": "2000"
+    }
+  ],
+  "settings": {
+    "budget_target_jpy": "280000",
+    "budget_trial_jpy": "340000"
+  }
+}

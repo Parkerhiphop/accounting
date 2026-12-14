@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "accounting",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-11",
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+  "vars": { "ENVIRONMENT": "production" },
+  "secrets": { "required": ["SUPABASE_URL", "SUPABASE_ANON_KEY", "MCP_RESOURCE"] },
+  "kv_namespaces": [
+    // Replace the placeholder with the namespace ID from wrangler kv namespace create.
+    { "binding": "OAUTH_KV", "id": "00000000000000000000000000000000" }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "LEDGER_MCP", "class_name": "LedgerMcp" },
+      { "name": "SESSION_VAULT", "class_name": "SessionVault" },
+      { "name": "DEVELOPMENT_LEDGER", "class_name": "DevelopmentLedger" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["LedgerMcp", "SessionVault", "DevelopmentLedger"] }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api", "/api/*", "/mcp", "/mcp/*", "/oauth/*", "/.well-known/*"]
+  }
+}

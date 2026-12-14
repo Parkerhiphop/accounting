@@ -1,0 +1,9 @@
+.codex/
+node_modules/
+dist/
+.dev.vars
+.env*
+.wrangler/
+test/fixtures/private/
+supabase/seed.local.sql
+docs/private/

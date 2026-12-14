@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>記帳 App 線稿</title>
+<style>
+:root{--bg:#f4f4f2;--paper:#fff;--ink:#222;--mute:#888;--line:#bbb;--fill:#e6e6e3;--warn:#b54708;--warnbg:#fff4e5;--accent:#333;--ai:#5b4bb7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1b1b;--paper:#262626;--ink:#eee;--mute:#999;--line:#555;--fill:#333;--warn:#f5a14a;--warnbg:#3a2a18;--accent:#ddd;--ai:#a99cf0}}
+:root[data-theme="dark"]{--bg:#1b1b1b;--paper:#262626;--ink:#eee;--mute:#999;--line:#555;--fill:#333;--warn:#f5a14a;--warnbg:#3a2a18;--accent:#ddd;--ai:#a99cf0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,"Noto Sans TC",sans-serif;padding:24px 16px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 24px}
+.grid{display:flex;flex-wrap:wrap;gap:28px}
+.item{width:300px;max-width:100%}
+.item h2{font-size:14px;margin:0 0 6px}
+.item p.note{color:var(--mute);font-size:12px;margin:8px 0 0}
+.phone{background:var(--paper);border:2px solid var(--line);border-radius:22px;height:620px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.desk{width:680px}
+.desk .phone{border-radius:8px;height:auto;min-height:420px}
+.top{padding:10px 14px;border-bottom:1px solid var(--line);font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.body{flex:1;padding:12px 14px;overflow:hidden;display:flex;flex-direction:column;gap:9px}
+.tabs{display:flex;border-top:1px solid var(--line)}
+.tabs span{flex:1;text-align:center;padding:9px 0;font-size:12px;color:var(--mute)}
+.tabs span.on{color:var(--ink);font-weight:700}
+.badge{display:inline-block;background:var(--warn);color:var(--paper);border-radius:8px;font-size:10px;padding:0 5px;margin-left:2px}
+.box{border:1.5px dashed var(--line);border-radius:8px;padding:8px 10px}
+.input{border:1.5px solid var(--accent);border-radius:8px;padding:8px 10px;font-family:ui-monospace,Menlo,monospace;font-size:12px;white-space:pre;line-height:1.6}
+.input .err{color:var(--warn)}
+.btn{display:inline-block;border:1.5px solid var(--accent);border-radius:6px;padding:4px 10px;font-size:12px;white-space:nowrap}
+.btn.pri{background:var(--accent);color:var(--paper)}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:6px 8px;font-size:12px}
+.ok{background:var(--fill);border-radius:6px;padding:6px 8px;font-size:12px;display:flex;justify-content:space-between}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:12px;align-items:center}
+.row .k{color:var(--mute)}
+.field{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--fill);padding:5px 0;font-size:13px}
+.big{font-size:22px;font-weight:700}
+.bar{height:10px;background:var(--fill);border-radius:5px;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:5px}
+.bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--warn)}
+.hb{display:flex;align-items:center;gap:6px;font-size:11px}
+.hb .l{width:56px;color:var(--mute)}
+.hb .b{height:8px;background:var(--line);border-radius:4px}
+.cols{display:flex;align-items:flex-end;gap:3px;height:60px}
+.cols i{flex:1;background:var(--line);border-radius:2px 2px 0 0}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow:hidden}
+.chip{border:1px solid var(--line);border-radius:12px;padding:1px 9px;font-size:11px;white-space:nowrap}
+.chip.on{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.seg{display:flex;border:1.5px solid var(--accent);border-radius:7px;overflow:hidden;font-size:12px}
+.seg span{flex:1;text-align:center;padding:3px 0}
+.seg span.on{background:var(--accent);color:var(--paper)}
+.lbl{font-size:10px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--mute);white-space:nowrap}
+.lbl.cat{border-style:dashed}
+.lbl.ai{color:var(--ai);border-color:var(--ai)}
+.lbl.rv{color:var(--warn);border-color:var(--warn)}
+.tx{display:flex;align-items:center;gap:6px;font-size:12.5px;padding:4px 0;border-bottom:1px solid var(--fill)}
+.tx .d{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx .a{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tx.tr{color:var(--mute)}
+.tx.sub{padding-left:14px}
+.dh{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-top:4px}
+.dh span:last-child{font-weight:400;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:12px}
+td,th{border-bottom:1px solid var(--fill);padding:4px 6px;text-align:left}
+th{color:var(--mute);font-weight:500}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tag{font-size:10px;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--mute)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;white-space:pre;line-height:1.45}
+.line{height:90px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+.line svg{position:absolute;inset:0;width:100%;height:100%}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-top:2px solid var(--line);border-radius:16px 16px 0 0;padding:10px 14px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 -6px 20px rgba(0,0,0,.12)}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.25)}
+.aibox{border:1.5px solid var(--ai);border-radius:8px;padding:7px 9px;font-size:12px;color:var(--ai)}
+</style>
+</head>
+<body>
+<h1>記帳 App 線稿 v3</h1>
+<p class="sub">低擬真線稿，金額及帳戶餘額皆為示例。W1–W5 是手機，W6–W8 是桌機，對應 requirements.md §4。v3：記帳統一一個畫面（帳戶＋去向）；App 不內建 AI，分類和月報在 Claude chat 透過 MCP 做。</p>
+
+<div class="grid">
+
+<!-- W1 -->
+<div class="item">
+<h2>W1　記帳（唯一的輸入介面） <span class="tag">/</span></h2>
+<div class="phone">
+ <div class="top"><span>記帳</span><span class="chip">📅 今天 12/07</span></div>
+ <div class="body">
+  <div class="warn">⚠️ 比 ¥28 萬預算進度超前 ¥3,000（+3%），這個月剩下每天只能花 ¥6,600。</div>
+  <div class="ok"><span>已記 2 筆，¥1,500｜本月 ¥115,000</span><u>復原</u></div>
+  <div class="row"><span class="k">帳戶</span></div>
+  <div class="chips"><span class="chip on">PayPay Card</span><span class="chip">Suica</span><span class="chip">樂天銀行</span><span class="chip">現金JPY</span><span class="chip">中信JCB</span><span class="chip">⋯</span></div>
+  <div class="row"><span class="k">去向</span></div>
+  <div class="chips"><span class="chip on">消費</span><span class="chip">收入</span><span class="chip">Suica</span><span class="chip">現金JPY</span><span class="chip">樂天銀行</span><span class="chip">⋯</span></div>
+  <div class="input">午餐 1200
+咖啡 300
+<span class="err">晚餐 ← 沒有金額</span></div>
+  <div class="row"><span class="k">一行一筆：說明 金額</span><span class="btn pri">送出 2 筆</span></div>
+  <div class="dh"><span>今天</span><span>¥1,500　NT$800</span></div>
+  <div class="tx"><span class="d">午餐</span><span class="lbl">PayPay Card</span><span class="lbl cat">餐飲</span><span class="a">¥1,200</span></div>
+  <div class="tx"><span class="d">咖啡</span><span class="lbl">PayPay Card</span><span class="lbl cat rv">未分類</span><span class="a">¥300</span></div>
+  <div class="tx"><span class="d">軟體訂閱</span><span class="lbl">中信JCB</span><span class="lbl cat ai">學習／訂閱</span><span class="a">NT$800</span></div>
+  <div class="dh"><span>昨天 12/06</span><span>¥19,200</span></div>
+  <div class="tx"><span class="d">幫朋友A代墊醫藥費</span><span class="lbl">現金JPY</span><span class="lbl cat rv">待確認</span><span class="a">¥18,000</span></div>
+  <div class="tx"><span class="d">甜甜圈</span><span class="lbl">PayPay Card</span><span class="lbl cat">餐飲</span><span class="a">¥1,200</span></div>
+ </div>
+ <div class="tabs"><span class="on">記帳</span><span>儀表板</span><span>交易<span class="badge">3</span></span><span>更多</span></div>
+</div>
+<p class="note">選帳戶 → 選去向（預設「消費」）→ 一行一筆 → 送出。直接存，不確認。「午餐」以前分過類，自動帶入；「咖啡」沒有記錄，先顯示未分類，之後在 chat 請 AI 分。</p>
+</div>
+
+<!-- W1b -->
+<div class="item">
+<h2>W1　同一個畫面：去向選帳戶 = 轉帳</h2>
+<div class="phone">
+ <div class="top"><span>記帳</span><span class="chip">📅 今天 12/07</span></div>
+ <div class="body">
+  <div class="row"><span class="k">帳戶</span></div>
+  <div class="chips"><span class="chip">PayPay Card</span><span class="chip">Suica</span><span class="chip on">LINE Bank</span><span class="chip">現金JPY</span><span class="chip">⋯</span></div>
+  <div class="row"><span class="k">去向</span></div>
+  <div class="chips"><span class="chip">消費</span><span class="chip">收入</span><span class="chip">Suica</span><span class="chip on" style="background:var(--warn);border-color:var(--warn)">現金JPY</span><span class="chip">⋯</span></div>
+  <div class="warn">LINE Bank（TWD）→ 現金JPY（JPY）幣別不同：每行寫兩個金額</div>
+  <div class="input">換匯 2400 12000</div>
+  <div class="row"><span class="k">NT$2,400 → ¥12,000（≈ 0.2）</span><span class="btn pri">送出 1 筆</span></div>
+  <div style="border-top:1px solid var(--fill);margin-top:4px;padding-top:8px;font-size:12px;color:var(--mute);line-height:1.7">
+   其他例子（都在同一個畫面）：<br>
+   • 儲值：帳戶 PayPay Card、去向 Suica、<span class="mono">儲值 2000</span><br>
+   • 收入：帳戶 LineBank、去向 收入、<span class="mono">二手書 500</span><br>
+   • 代購儲值：帳戶 代購A、去向 樂天銀行、<span class="mono">儲值 20000</span>
+  </div>
+  <div class="dh"><span>今天</span><span>轉帳不算消費</span></div>
+  <div class="tx tr"><span class="d">LINE Bank → 現金JPY　換匯</span><span class="a">NT$2,400 → ¥12,000</span></div>
+ </div>
+ <div class="tabs"><span class="on">記帳</span><span>儀表板</span><span>交易</span><span>更多</span></div>
+</div>
+<p class="note">沒有模式切換：去向選「消費」就是消費，選「收入」就是收入，選某個帳戶就是轉帳。送出後選擇保留；去向不是「消費」時 chip 用醒目色，提醒下一筆記得切回來。</p>
+</div>
+
+<!-- W2 -->
+<div class="item">
+<h2>W2　編輯單筆（點既有的那筆才出現）</h2>
+<div class="phone">
+ <div class="top"><span>交易</span><span></span></div>
+ <div class="body" style="opacity:.5">
+  <div class="dh"><span>12/06</span><span>¥19,200</span></div>
+  <div class="tx"><span class="d">幫朋友A代墊醫藥費</span><span class="lbl">現金JPY</span><span class="lbl cat rv">待確認</span><span class="a">¥18,000</span></div>
+  <div class="tx"><span class="d">甜甜圈</span><span class="lbl">PayPay Card</span><span class="lbl cat">餐飲</span><span class="a">¥1,200</span></div>
+ </div>
+ <div class="dim"></div>
+ <div class="sheet">
+  <div style="width:36px;height:4px;background:var(--line);border-radius:2px;margin:0 auto 4px"></div>
+  <div class="aibox">AI 留言（chat 裡分類時寫入）：看起來是幫別人付的醫藥費，是代墊（之後會收回）還是算自己的消費？<br>
+   <span class="btn" style="color:var(--ai);border-color:var(--ai);margin-top:5px">拆帳</span> <span class="btn" style="color:var(--ai);border-color:var(--ai)">已處理</span></div>
+  <div class="field"><span>日期</span><span>12/06</span></div>
+  <div class="field"><span>去向</span><span class="lbl">消費 ▾</span></div>
+  <div class="field"><span>帳戶</span><span class="lbl">現金JPY ▾</span></div>
+  <div class="field"><span>金額</span><span>18,000</span></div>
+  <div class="field"><span>說明</span><span>幫朋友A代墊醫藥費</span></div>
+  <div class="field"><span>類別</span><span>健康／醫療 <span class="lbl ai">AI</span> ▾</span></div>
+  <div class="field"><span>計入預算</span><span class="seg" style="width:150px"><span class="on">依類別</span><span>計</span><span>不計</span></span></div>
+  <div class="row" style="flex-wrap:wrap;justify-content:flex-start"><span class="btn">拆帳</span><span class="btn">別人付</span><span class="btn">送禮</span><span class="btn">分組</span><span class="btn">連固定開銷</span></div>
+  <div class="row"><span class="btn" style="color:var(--warn);border-color:var(--warn)">刪除</span><span class="btn pri">儲存</span></div>
+ </div>
+</div>
+<p class="note">只有點既有的交易才會出現，送出時不會。類別平常不用自己填；AI 在 chat 分類時若有疑問，會把留言寫在頂端。</p>
+</div>
+
+<!-- W3 -->
+<div class="item">
+<h2>W3　儀表板 <span class="tag">/dashboard</span></h2>
+<div class="phone">
+ <div class="top"><span>2026 年 12 月</span><span style="color:var(--mute);font-weight:400">第 7／31 天</span></div>
+ <div class="body">
+  <div class="row"><span>JPY ¥48,000</span><span>TWD NT$800</span><span>USD $0</span></div>
+  <div class="row"><span class="k">合計 ≈ ¥115,000（含固定開銷 ¥63,000）</span><span class="k">匯率 11/30 0.2</span></div>
+  <div class="box">
+   <div class="row"><span>¥28 萬</span><span>每天還能花 <b>¥6,600</b></span></div>
+   <div class="bar" style="margin:6px 0"><i style="width:41%"></i><b style="left:40%"></b></div>
+   <div class="row"><span>¥34 萬</span><span>每天還能花 <b>¥9,000</b></span></div>
+   <div class="bar" style="margin:6px 0"><i style="width:34%"></i><b style="left:38%"></b></div>
+   <div class="row"><span class="k">█ 已花　| 進度</span></div>
+  </div>
+  <div style="font-weight:600;font-size:13px">類別</div>
+  <div class="hb"><span class="l">固定開銷</span><span class="b" style="width:150px"></span>63,000</div>
+  <div class="hb"><span class="l">餐飲</span><span class="b" style="width:48px"></span>20,000</div>
+  <div class="hb"><span class="l">健康／醫療</span><span class="b" style="width:43px"></span>18,000</div>
+  <div class="hb"><span class="l">交通</span><span class="b" style="width:12px"></span>5,000</div>
+  <div class="hb"><span class="l">未分類</span><span class="b" style="width:12px"></span>5,000</div>
+  <div class="hb"><span class="l">學習／訂閱</span><span class="b" style="width:10px"></span>4,000</div>
+  <div style="font-weight:600;font-size:13px">每日</div>
+  <div class="cols"><i style="height:20%"></i><i style="height:45%"></i><i style="height:8%"></i><i style="height:40%"></i><i style="height:15%"></i><i style="height:95%"></i><i style="height:10%"></i></div>
+ </div>
+ <div class="tabs"><span>記帳</span><span class="on">儀表板</span><span>交易</span><span>更多</span></div>
+</div>
+<p class="note">每個數字都可以點，點了進 W4。P2 會加上帳戶推算餘額和 Runway 卡片。</p>
+</div>
+
+<!-- W4 -->
+<div class="item">
+<h2>W4　數字追溯 <span class="tag">/dashboard/trace</span></h2>
+<div class="phone">
+ <div class="top"><span>‹ 計入 ¥28 萬預算的已花</span></div>
+ <div class="body">
+  <div class="big">¥115,000</div>
+  <div class="row"><span class="k">= 交易 ¥52,000 ＋ 固定開銷 ¥63,000</span></div>
+  <div class="row"><span class="k">TWD 換算用 11/30 示例匯率 0.2</span></div>
+  <table>
+   <tr><th>日期</th><th>帳戶</th><th>說明</th><th class="n">金額</th></tr>
+   <tr><td>12/07</td><td>中信JCB</td><td>軟體訂閱</td><td class="n">NT$800<br><span style="color:var(--mute)">¥4,000</span></td></tr>
+   <tr><td>12/06</td><td>現金JPY</td><td>幫朋友A代墊醫藥費</td><td class="n">¥18,000</td></tr>
+   <tr><td>12/06</td><td>PayPay Card</td><td>甜甜圈</td><td class="n">¥1,200</td></tr>
+   <tr><td colspan="4" style="color:var(--mute)">⋯</td></tr>
+   <tr><td colspan="3"><b>固定開銷</b> 健身會費</td><td class="n">¥1,000</td></tr>
+   <tr><td colspan="3"><b>固定開銷</b> LINE Bank 貸款</td><td class="n">¥60,000</td></tr>
+   <tr><td colspan="3"><b>固定開銷</b> 影音訂閱</td><td class="n">¥500</td></tr>
+   <tr><td colspan="3"><b>固定開銷</b> 雲端空間</td><td class="n">¥1,500</td></tr>
+  </table>
+  <div class="row"><span class="k">未計入：轉帳 4 筆、暫停的固定開銷 1 項</span><span class="btn">看</span></div>
+ </div>
+</div>
+<p class="note">計算函式都回傳 { value, items, excluded }，這一頁直接把它們畫出來。</p>
+</div>
+
+<!-- W5 -->
+<div class="item">
+<h2>W5　交易列表 <span class="tag">/transactions</span></h2>
+<div class="phone">
+ <div class="top"><span>‹ 2026-11 ›</span><span class="btn">匯出給 AI</span></div>
+ <div class="body">
+  <div class="chips"><span class="chip">全部帳戶 ▾</span><span class="chip">全部類別 ▾</span><span class="chip on">待確認 2</span><span class="chip">未分類 1</span><span class="chip">AI 改過</span></div>
+  <div class="dh"><span>11/30（一）</span><span>NT$900</span></div>
+  <div class="tx"><span class="d">紅茶</span><span class="lbl">中信JCB</span><span class="lbl cat">餐飲</span><span class="a">NT$60</span></div>
+  <div class="tx"><span class="d">午餐</span><span class="lbl">LineBank</span><span class="lbl cat">餐飲</span><span class="a">NT$600</span></div>
+  <div class="tx"><span class="d">咖啡甜點</span><span class="lbl">現金TWD</span><span class="lbl cat">餐飲</span><span class="a">NT$240</span></div>
+  <div class="tx tr"><span class="d">現金TWD → 現金JPY</span><span class="a">NT$1,800 → ¥9,000</span></div>
+  <div class="tx tr"><span class="d">LINE Bank → 現金JPY</span><span class="a">NT$2,400 → ¥12,000</span></div>
+  <div class="dh"><span>11/15（日）</span><span>¥4,400</span></div>
+  <div class="tx"><span class="d">午餐</span><span class="lbl">PayPay Card</span><span class="lbl cat">餐飲</span><span class="a">¥1,400</span></div>
+  <div class="tx"><span class="d"><b>藥妝店</b></span><span class="lbl">PayPay Card</span><span class="a" style="color:var(--mute)">¥3,000</span></div>
+  <div class="tx sub"><span class="d">眼藥水</span><span class="lbl cat">健康／醫療</span><span class="a">¥600</span></div>
+  <div class="tx sub"><span class="d">洗髮精</span><span class="lbl cat">日用品</span><span class="a">¥1,400</span></div>
+  <div class="tx sub"><span class="d">感冒藥</span><span class="lbl cat">健康／醫療</span><span class="a">¥1,000</span></div>
+  <div class="dh"><span>11/06（五）</span><span>¥0</span></div>
+  <div class="tx"><span class="d">晚餐</span><span class="lbl">朋友A付</span><span class="a" style="color:var(--mute)">—</span></div>
+ </div>
+ <div class="tabs"><span>記帳</span><span>儀表板</span><span class="on">交易</span><span>更多</span></div>
+</div>
+<p class="note">一般的 App 列表：帳戶是 label，不用 #tag。轉帳灰色，分組縮排。點任一筆 → W2。多選後可以批次改類別或重新分類。</p>
+</div>
+
+<!-- W6 -->
+<div class="item desk">
+<h2>W6　匯入舊 Obsidian 流水帳 <span class="tag">/import</span>（桌機）</h2>
+<div class="phone">
+ <div class="top"><span>匯入：Obsidian 流水帳 → 2026-12</span><span style="color:var(--mute);font-weight:400">① 來源　<b style="color:var(--ink)">② 預覽對帳</b>　③ 完成</span></div>
+ <div class="body">
+  <div class="row"><span>解析 21 筆　|　已存在 6　|　新增 15　|　<b style="color:var(--warn)">需要確認 4</b></span><span class="chips"><span class="chip on">只看需決定</span><span class="chip">全部</span></span></div>
+  <table>
+   <tr><th>行</th><th>原文</th><th>問題</th><th>決定</th></tr>
+   <tr><td>L39</td><td class="mono">- 甜點 朋友A付（下次午餐我付抵）</td><td>別人付、無金額</td><td><span class="btn pri">確認</span></td></tr>
+   <tr><td>L44</td><td class="mono">	- 3000 To #suica 儲值</td><td>縮排在一般項目底下</td><td><span class="btn pri">當同層</span> <span class="btn">略過</span></td></tr>
+   <tr><td>L46</td><td class="mono">12/10 NT$100</td><td>日消費重算為 NT$2,600</td><td><span class="btn pri">確認</span></td></tr>
+   <tr><td>L59</td><td class="mono">- 1000 健身會費（手動繳費）</td><td>疑似固定開銷</td><td><span class="btn pri">連到固定開銷</span> <span class="btn">一般消費</span></td></tr>
+  </table>
+  <div class="row"><span class="k">寫入後類別先留空，之後在 chat 請 AI 分類</span><span><span class="btn">取消</span> <span class="btn pri">確認寫入（4 項待確認）</span></span></div>
+ </div>
+</div>
+<p class="note">用來匯入舊紀錄。P2 的 CSV 對帳也用同一個畫面。寫入後可以在匯入歷史裡整批撤銷。</p>
+</div>
+
+<!-- W7 -->
+<div class="item desk">
+<h2>W7　月底結算 <span class="tag">/month-end/2026-11</span>（P2，桌機）</h2>
+<div class="phone">
+ <div class="top"><span>月底結算 2026-11</span><span style="color:var(--mute);font-weight:400"><b style="color:var(--ink)">① 貼上餘額</b>　② 對帳　③ 月報</span></div>
+ <div class="body">
+  <div style="display:flex;gap:14px">
+   <div style="flex:1">
+    <div style="font-size:12px;font-weight:600;margin-bottom:4px">貼上各帳戶目前的金額（格式不限）</div>
+    <div class="input" style="height:150px;overflow:hidden">樂天: 240,000
+Cash: 60,000
+Suica: 5,000
+代購A: 5,000
+PayPay Card: 40,000
+中信 JCB: 15,000
+示例 ETF: 500,000
+…</div>
+    <div style="margin-top:6px;text-align:right"><span class="btn pri">解析</span></div>
+   </div>
+   <div style="flex:1.2">
+    <div style="font-size:12px;font-weight:600;margin-bottom:4px">解析結果（確認後才存）</div>
+    <table>
+     <tr><th>原文</th><th>帳戶</th><th class="n">金額</th></tr>
+     <tr><td>樂天</td><td><span class="lbl">樂天銀行</span></td><td class="n">240,000</td></tr>
+     <tr><td>Cash</td><td><span class="lbl">現金JPY</span> <span class="lbl rv">要確認幣別</span></td><td class="n">60,000</td></tr>
+     <tr><td>中信 JCB</td><td><span class="lbl">中信JCB</span></td><td class="n">15,000</td></tr>
+     <tr><td>示例 ETF</td><td><span class="lbl">國泰證券・示例 ETF</span></td><td class="n">500,000</td></tr>
+     <tr><td colspan="3" style="color:var(--warn)">缺：國泰銀行 USD、LINE Bank 貸款（上月有，這次沒貼）</td></tr>
+    </table>
+   </div>
+  </div>
+  <div style="font-size:13px;font-weight:600;margin-top:6px">② 逐帳戶對帳</div>
+  <table>
+   <tr><th>帳戶</th><th class="n">上月底</th><th class="n">本月底</th><th class="n">實際變動</th><th class="n">記帳變動</th><th class="n">差額</th><th>處理</th></tr>
+   <tr style="background:var(--warnbg)"><td>現金JPY</td><td class="n">50,000</td><td class="n">60,000</td><td class="n">+10,000</td><td class="n">+11,000</td><td class="n" style="color:var(--warn)">−1,000</td><td><span class="btn">去補記</span> <span class="btn">可接受</span></td></tr>
+   <tr><td>Suica</td><td class="n">4,000</td><td class="n">5,000</td><td class="n">+1,000</td><td class="n">+950</td><td class="n">+50</td><td style="color:var(--mute)">—</td></tr>
+   <tr><td>國泰證券・示例 ETF</td><td class="n">520,000</td><td class="n">500,000</td><td class="n">−20,000</td><td colspan="2" class="n" style="color:var(--mute)">市值變化</td><td style="color:var(--mute)">—</td></tr>
+  </table>
+  <div class="row"><span>總淨資產 <b>252,000</b>（−18,000）　記帳開銷 40,000　倒推 38,000　吻合度 <b>95%</b></span><span class="btn pri">③ 月報</span></div>
+ </div>
+</div>
+<p class="note">貼上就好，不用一個個欄位填。差額超過門檻的列標黃；「去補記」會跳到記帳畫面，帶入帳戶和日期。也可以直接在 chat 貼給 AI，由 AI 透過 MCP 寫入餘額和月報；③ 的月報每段都能編輯。</p>
+</div>
+
+<!-- W8 -->
+<div class="item desk">
+<h2>W8　財務趨勢 <span class="tag">/trends</span>（P2，桌機）</h2>
+<div class="phone">
+ <div class="top"><span>財務趨勢　2026-10 ～ 2026-11</span><span><span class="btn">匯出給 AI</span> <span class="btn">匯出 Markdown</span></span></div>
+ <div class="body">
+  <div style="display:flex;gap:14px">
+   <div style="flex:1"><div style="font-size:12px;color:var(--mute)">淨資產（TWD）</div>
+    <div class="line"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="5,10 95,40" fill="none" stroke="currentColor" stroke-width="2"/></svg></div></div>
+   <div style="flex:1"><div style="font-size:12px;color:var(--mute)">收入 vs 開銷</div>
+    <div class="cols" style="height:90px"><i style="height:100%"></i><i style="height:75%;opacity:.4"></i><i style="height:67%"></i><i style="height:67%;opacity:.4"></i></div></div>
+  </div>
+  <table>
+   <tr><th>月份</th><th class="n">淨資產</th><th class="n">收入</th><th class="n">記帳開銷</th><th class="n">結餘</th><th class="n">結餘率</th><th class="n">吻合度</th></tr>
+   <tr><td>2026-10</td><td class="n">270,000</td><td class="n">60,000</td><td class="n">45,000</td><td class="n">15,000</td><td class="n">25%</td><td class="n">100%</td></tr>
+   <tr><td>2026-11</td><td class="n">252,000</td><td class="n">40,000</td><td class="n">40,000</td><td class="n">0</td><td class="n">0%</td><td class="n">95%</td></tr>
+  </table>
+  <div class="row"><b style="font-size:13px">Runway（2026-11 月底）</b><span class="chips"><span class="chip on">無固定收入</span><span class="chip">兼職收入 NT$10,000</span></span></div>
+  <table>
+   <tr><th>資金</th><th class="n">金額</th><th>目標 ¥28 萬／月</th><th>試算 ¥34 萬／月</th></tr>
+   <tr><td><b>全部現金</b></td><td class="n">≈ ¥760,000</td><td>2.7 個月（2027/2 下旬）</td><td>2.2 個月（2027/2 上旬）</td></tr>
+   <tr><td style="color:var(--mute)">　組成：JPY</td><td class="n" style="color:var(--mute)">¥260,000</td><td colspan="2" style="color:var(--mute)">參考，不另算月數</td></tr>
+   <tr><td style="color:var(--mute)">　組成：TWD</td><td class="n" style="color:var(--mute)">NT$70,000</td><td colspan="2" style="color:var(--mute)">參考，不另算月數</td></tr>
+   <tr><td style="color:var(--mute)">　組成：USD</td><td class="n" style="color:var(--mute)">$1,000.00</td><td colspan="2"></td></tr>
+  </table>
+ </div>
+</div>
+<p class="note">Runway 示例採 JPY/TWD 0.2、USD/TWD 30。</p>
+</div>
+
+</div>
+</body>
+</html>
